@@ -111,6 +111,10 @@ h1, h2, h3, p { margin: 0; }
 .resolvido { color: var(--texto-suave); }
 .cartao h3 { font-size: 1.25rem; margin-top: 13px; letter-spacing: -.022em; }
 .descricao { color: var(--texto-suave); line-height: 1.5; margin-block: 7px 17px; white-space: pre-wrap; }
+.foto-anuncio {
+  display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: contain;
+  margin-bottom: 16px; border: 1px solid var(--borda); border-radius: 8px; background: #f6f4f4;
+}
 .metadados { margin-top: auto; color: var(--texto-suave); font-size: .9rem; column-gap: 13px; }
 .metadados > *, .cartao-contato > * { display: inline-flex; align-items: start; gap: 6px; }
 .metadados svg, .cartao-contato svg { flex: none; margin-top: 2px; }
@@ -173,6 +177,17 @@ h1, h2, h3, p { margin: 0; }
 .contato-formulario { padding-top: 12px; border-top: 1px solid var(--borda); }
 .contato-formulario h3 { font-size: 1rem; }
 .contato-formulario p { margin: 4px 0 10px; font-size: .875rem; color: var(--texto-suave); }
+.foto-formulario p { margin-top: 5px; font-size: .875rem; color: var(--texto-suave); }
+.campos input[type="file"] { padding: 5px; }
+.campos input[type="file"]::file-selector-button {
+  min-height: 34px; padding: 5px 9px; margin-right: 9px; border: 0; border-radius: 5px;
+  color: var(--vermelho-escuro); background: var(--destaque); font: inherit; font-weight: 650; cursor: pointer;
+}
+.previa-foto { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; margin-top: 9px; }
+.previa-foto img {
+  width: 108px; height: 78px; object-fit: contain; border: 1px solid var(--borda);
+  border-radius: 6px; background: #f6f4f4;
+}
 .opcional { color: var(--texto-suave); font-size: .875rem; font-weight: 400; }
 .dialogo-acoes { display: flex; justify-content: end; flex-wrap: wrap; gap: 9px; margin-top: 17px; }
 .erro-formulario { margin-top: 10px; color: var(--vermelho-escuro); }

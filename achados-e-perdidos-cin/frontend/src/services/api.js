@@ -12,7 +12,8 @@ async function requisicao(caminho, opcoes) {
   if (!resposta.ok) {
     const corpo = await resposta.json().catch(() => null);
     if (resposta.status === 422) {
-      throw new Error('Revise os campos e preencha os dados do anúncio.');
+      const detalhe = typeof corpo?.detail === 'string' && corpo.detail;
+      throw new Error(detalhe || 'Revise os campos e preencha os dados do anúncio.');
     }
     throw new Error(corpo?.detail || 'O mural está indisponível. Tente novamente.');
   }

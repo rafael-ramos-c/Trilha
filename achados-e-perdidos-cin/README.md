@@ -1,10 +1,12 @@
 # Achados e Perdidos do CIn
 
-Mural acadêmico para registrar e localizar itens perdidos ou encontrados no Centro de Informática da UFPE. É um miniprojeto individual do módulo Full Stack da Trilha. O recurso principal é o **anúncio**, com tipo, item, local, data, descrição e situação, além de hora, nome e e-mail opcionais.
+Mural acadêmico para registrar e localizar itens perdidos ou encontrados no Centro de Informática da UFPE. É um miniprojeto individual do módulo Full Stack da Trilha. O recurso principal é o **anúncio**, com tipo, item, local, data, descrição e situação, além de hora, nome, e-mail e foto opcionais.
 
 No mural, você pode publicar um anúncio, pesquisar por item ou local, filtrar por tipo, editar, marcar como resolvido e excluir. A aplicação começa com um banco vazio.
 
 A hora se refere ao momento em que o objeto foi perdido ou encontrado. Quem preencher o nome ou o e-mail compartilha esses dados com as pessoas que acessam o mural. Quando preenchido, o e-mail aparece como texto selecionável no anúncio.
+
+A foto pode ser JPG, PNG ou WebP de até 5 MB. Ela aparece no cartão do anúncio e pode ser trocada ou removida na edição. A API valida a imagem, redimensiona fotos maiores para até 1600 px por lado e guarda um JPEG sem os metadados do arquivo original no SQLite.
 
 ## Como rodar no Windows
 
@@ -47,6 +49,7 @@ Depois de instalar as dependências, execute `npm run build` na pasta `frontend`
 | --- | --- | --- |
 | GET | `/api/anuncios` | Lista anúncios do mais recente ao mais antigo pela ordem de cadastro. |
 | GET | `/api/anuncios/{id}` | Consulta um anúncio; retorna `404` se o ID não existir. |
+| GET | `/api/anuncios/{id}/foto` | Retorna a foto em JPEG, ou `404` se o anúncio não tiver foto ou não existir. |
 | POST | `/api/anuncios` | Cria um anúncio e retorna `201` e seu endereço no cabeçalho `Location`. |
 | PUT | `/api/anuncios/{id}` | Atualiza os dados do anúncio. |
 | DELETE | `/api/anuncios/{id}` | Exclui o anúncio e retorna `204`. |
@@ -66,7 +69,9 @@ Exemplo de JSON para a criação:
 }
 ```
 
-A situação inicial é `aberto`. Na edição via `PUT`, envie os campos obrigatórios, incluindo `situacao`, que aceita `aberto` ou `resolvido`. Os três campos opcionais podem ser omitidos. Em uma edição, isso preserva o valor anterior. Envie `null` ou uma string vazia para apagar um desses valores. O formato da hora é `HH:MM` em 24 horas. Pydantic valida os dados e a API retorna `422` para entradas inválidas. Consulta, edição e exclusão retornam `404` para IDs inexistentes.
+A situação inicial é `aberto`. Na edição via `PUT`, envie os campos obrigatórios, incluindo `situacao`, que aceita `aberto` ou `resolvido`. Omitir `hora`, `nome` ou `email` preserva o valor anterior. Envie `null` ou uma string vazia para apagar um desses valores. O formato da hora é `HH:MM` em 24 horas. Pydantic valida os dados e a API retorna `422` para entradas inválidas. Consulta, edição e exclusão retornam `404` para IDs inexistentes.
+
+Para anexar uma foto pela API, envie `foto_base64` com o conteúdo do arquivo codificado em Base64, sem o prefixo de data URL. No `PUT`, omita esse campo para manter a foto anterior ou envie `null` para removê-la. A resposta traz `foto_url` quando o anúncio tem imagem.
 
 ## Onde está cada parte
 

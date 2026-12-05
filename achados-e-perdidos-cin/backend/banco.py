@@ -23,7 +23,7 @@ def preparar_banco():
         Base.metadata.create_all(conexao)
         tabela = Base.metadata.tables["anuncios"]
         existentes = {coluna["name"] for coluna in inspect(conexao).get_columns(tabela.name)}
-        for nome in ("hora", "nome", "email"):
+        for nome in ("hora", "nome", "email", "foto", "foto_versao"):
             if nome not in existentes:
                 tipo = tabela.c[nome].type.compile(dialect=conexao.dialect)
                 conexao.exec_driver_sql(f"ALTER TABLE anuncios ADD COLUMN {nome} {tipo}")

@@ -33,6 +33,9 @@ function CartaoAnuncio({ anuncio, editar, excluir }) {
       </div>
       <h3>{anuncio.item}</h3>
       <p className="descricao">{anuncio.descricao}</p>
+      {anuncio.foto_url && (
+        <img className="foto-anuncio" src={anuncio.foto_url} alt={`Foto de ${anuncio.item}`} loading="lazy" />
+      )}
       <div className="metadados">
         <span><MapPin size={16} aria-hidden="true" /> {anuncio.local}</span>
         <time dateTime={anuncio.data}><CalendarDays size={16} aria-hidden="true" /> {data}</time>
